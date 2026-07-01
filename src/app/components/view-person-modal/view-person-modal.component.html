@@ -1,0 +1,29 @@
+<div class="modal-backdrop" (click)="onClose()"></div>
+<div class="modal" role="dialog" aria-labelledby="view-modal-title">
+  <header class="modal-header">
+    <h2 id="view-modal-title">IT 01-3 ดูข้อมูล</h2>
+  </header>
+
+  <div class="modal-body">
+    <div class="info-row">
+      <span class="label">ชื่อ-นามสกุล</span>
+      <span class="value">{{ person().firstName }} {{ person().lastName }}</span>
+    </div>
+    <div class="info-row">
+      <span class="label">วันเกิด</span>
+      <span class="value">{{ formatDate(person().birthDate) }}</span>
+    </div>
+    <div class="info-row">
+      <span class="label">อายุ</span>
+      <span class="value">{{ person().age }} ปี</span>
+    </div>
+    <div class="info-row">
+      <span class="label">ที่อยู่</span>
+      <span class="value">{{ person().address }}</span>
+    </div>
+  </div>
+
+  <footer class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="onClose()">ปิด</button>
+  </footer>
+</div>

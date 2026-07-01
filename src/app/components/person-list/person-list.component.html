@@ -1,0 +1,47 @@
+<div class="container">
+  <header class="page-header">
+    <h1>ระบบจัดการข้อมูลบุคคล</h1>
+    <button type="button" class="btn btn-add" (click)="openAddModal()">Add</button>
+  </header>
+
+  <table class="person-table">
+    <thead>
+      <tr>
+        <th>ลำดับ</th>
+        <th>ชื่อ-นามสกุล</th>
+        <th>วันเกิด</th>
+        <th>อายุ</th>
+        <th>ที่อยู่</th>
+        <th>จัดการ</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (person of persons(); track person.id; let i = $index) {
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ person.firstName }} {{ person.lastName }}</td>
+          <td>{{ formatDate(person.birthDate) }}</td>
+          <td>{{ person.age }}</td>
+          <td>{{ person.address }}</td>
+          <td>
+            <button type="button" class="btn btn-view" (click)="openViewModal(person)">
+              View
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="empty">ยังไม่มีข้อมูล</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (showAddModal()) {
+  <app-add-person-modal (saved)="onPersonSaved()" (cancelled)="closeAddModal()" />
+}
+
+@if (showViewModal() && selectedPerson()) {
+  <app-view-person-modal [person]="selectedPerson()!" (closed)="closeViewModal()" />
+}

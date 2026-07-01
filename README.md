@@ -1,4 +1,4 @@
-# Person App - ระบบจัดการข้อมูลบุคคล
+# interview-question-01
 
 โปรเจกต์ Angular สำหรับจัดการข้อมูลบุคคล พร้อม Modal เพิ่มและดูข้อมูล
 
@@ -11,7 +11,7 @@
 ## การรัน
 
 ```bash
-cd person-app
+npm install
 npm start
 ```
 
